@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build with Eugene — Web Design & Development Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS & RESET
+============================================================ */
+:root {
+  --navy:        #0e1b2e;
+  --navy-mid:    #1a2d47;
+  --navy-soft:   #2e4263;
+  --accent:      #c9973a;
+  --accent-lt:   #f0c97a;
+  --accent-bg:   #fdf6eb;
+  --white:       #ffffff;
+  --off:         #f7f7f5;
+  --border:      #e4e0d8;
+  --muted:       #7a7a72;
+  --body:        #2c2c28;
+  --card-shadow: 0 2px 24px rgba(14,27,46,0.09);
+  --card-shadow-h: 0 8px 40px rgba(14,27,46,0.16);
+  --r:           10px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--white);
+  color: var(--body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--off); }
+::-webkit-scrollbar-thumb { background:var(--accent); border-radius:4px; }
+
+img { display:block; width:100%; object-fit:cover; }
+a { text-decoration:none; color:inherit; }
+button { cursor:pointer; font-family:inherit; }
+
+/* ============================================================
+   UTILITY
+============================================================ */
+.container { max-width:1120px; margin:0 auto; padding:0 5%; }
+.label {
+  display:inline-block;
+  font-size:.7rem; letter-spacing:2.5px; text-transform:uppercase;
+  font-weight:600; color:var(--accent);
+  margin-bottom:.9rem;
+}
+h2.section-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:600; line-height:1.15;
+  color:var(--navy);
+  margin-bottom:1rem;
+}
+.section-sub {
+  color:var(--muted); font-size:.95rem; line-height:1.8;
+  max-width:500px;
+}
+
+.btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--navy); color:var(--white);
+  padding:.75rem 1.8rem; border-radius:6px;
+  font-size:.9rem; font-weight:600; letter-spacing:.2px;
+  transition: background .25s, transform .2s, box-shadow .25s;
+  border:2px solid var(--navy);
+}
+.btn-primary:hover {
+  background:var(--navy-mid);
+  transform:translateY(-2px);
+  box-shadow: 0 6px 20px rgba(14,27,46,0.18);
+}
+.btn-outline {
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; color:var(--navy);
+  padding:.75rem 1.8rem; border-radius:6px;
+  font-size:.9rem; font-weight:600; letter-spacing:.2px;
+  border:2px solid var(--navy);
+  transition: background .25s, color .25s, transform .2s;
+}
+.btn-outline:hover {
+  background:var(--navy); color:var(--white);
+  transform:translateY(-2px);
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+nav.scrolled { box-shadow:0 2px 20px rgba(14,27,46,0.08); }
+
+.nav-inner {
+  max-width:1120px; margin:0 auto; padding:0 5%;
+  display:flex; align-items:center; justify-content:space-between;
+  height:68px;
+}
+
+.nav-logo {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.35rem; font-weight:700; color:var(--navy);
+  letter-spacing:-.3px;
+}
+.nav-logo em { color:var(--accent); font-style:normal; }
+
+.nav-links {
+  display:flex; gap:2.2rem; list-style:none;
+}
+.nav-links a {
+  font-size:.85rem; font-weight:500; color:var(--muted);
+  position:relative; transition:color .25s;
+  letter-spacing:.2px;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-3px; left:0;
+  width:0; height:1.5px; background:var(--accent);
+  transition:width .3s;
+}
+.nav-links a:hover { color:var(--navy); }
+.nav-links a:hover::after { width:100%; }
+
+.nav-cta {
+  background:var(--accent) !important;
+  color:var(--navy) !important;
+  border:none !important;
+  padding:.55rem 1.3rem !important;
+  border-radius:6px !important;
+  font-size:.82rem !important; font-weight:700 !important;
+  letter-spacing:.5px !important; text-transform:uppercase !important;
+  transition: background .25s, transform .2s !important;
+}
+.nav-cta:hover {
+  background:var(--accent-lt) !important;
+  transform:translateY(-1px) !important;
+}
+.nav-cta::after { display:none !important; }
+
+.hamburger {
+  display:none; flex-direction:column; gap:5px;
+  background:none; border:none; padding:4px;
+}
+.hamburger span {
+  display:block; width:22px; height:2px;
+  background:var(--navy); border-radius:2px;
+  transition:all .3s;
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+#hero {
+  min-height:100vh;
+  display:flex; align-items:center;
+  padding:8rem 5% 5rem;
+  background:var(--off);
+  position:relative; overflow:hidden;
+}
+
+/* Decorative accent line */
+#hero::before {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0;
+  width:4px;
+  background:linear-gradient(to bottom, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
+}
+
+.hero-grid {
+  max-width:1120px; margin:0 auto; width:100%;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4rem; align-items:center;
+}
+
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:.72rem; letter-spacing:2.5px; text-transform:uppercase;
+  font-weight:600; color:var(--muted);
+  margin-bottom:1.6rem;
+}
+.hero-eyebrow::before {
+  content:''; display:block;
+  width:28px; height:2px; background:var(--accent);
+}
+
+.hero-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(2.8rem, 5.5vw, 4.5rem);
+  font-weight:600; line-height:1.1;
+  color:var(--navy); letter-spacing:-.5px;
+  margin-bottom:1.4rem;
+}
+.hero-title em { font-style:italic; color:var(--accent); }
+
+.hero-desc {
+  font-size:1rem; color:var(--muted); line-height:1.85;
+  max-width:460px; margin-bottom:2.2rem;
+  font-weight:300;
+}
+
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+
+.hero-meta {
+  margin-top:3.5rem;
+  padding-top:2rem;
+  border-top:1px solid var(--border);
+  display:flex; gap:2.5rem;
+}
+.hero-meta-item .num {
+  font-family:'Cormorant Garamond', serif;
+  font-size:2rem; font-weight:700; color:var(--navy);
+  line-height:1;
+}
+.hero-meta-item .num span { color:var(--accent); }
+.hero-meta-item .lbl {
+  font-size:.75rem; color:var(--muted); margin-top:4px;
+  letter-spacing:.5px;
+}
+
+/* Right side — Mockup stack */
+.hero-visual {
+  position:relative;
+}
+
+.mockup-stack {
+  position:relative; width:100%;
+  padding-bottom:70%;
+}
+
+.mockup-card {
+  position:absolute; border-radius:12px;
+  box-shadow:0 16px 48px rgba(14,27,46,0.15);
+  overflow:hidden;
+  background:var(--white);
+  border:1px solid var(--border);
+}
+
+.mc-main {
+  width:90%; top:0; left:5%;
+  aspect-ratio:16/10;
+}
+.mc-float {
+  width:44%; bottom:-5%; right:-2%;
+  aspect-ratio:4/3;
+  border:3px solid var(--white);
+}
+
+.mc-screen {
+  width:100%; height:100%;
+  display:flex; flex-direction:column;
+}
+.mc-bar {
+  height:28px; background:var(--off);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:6px; padding:0 12px;
+  flex-shrink:0;
+}
+.mc-dot { width:8px; height:8px; border-radius:50%; }
+.mc-body {
+  flex:1; background:var(--white);
+  padding:16px; overflow:hidden;
+}
+.mc-hero-block {
+  height:60%; background:var(--navy);
+  border-radius:6px; margin-bottom:10px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.mc-hero-block::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(201,151,58,.25), transparent 60%);
+}
+.mc-hero-label {
+  color:rgba(255,255,255,.3); font-size:.6rem;
+  letter-spacing:2px; text-transform:uppercase; z-index:1;
+}
+.mc-row { display:flex; gap:8px; }
+.mc-chip {
+  flex:1; height:28px; background:var(--off);
+  border-radius:4px;
+}
+.mc-chip.acc { background:rgba(201,151,58,.15); }
+
+/* Floating badge */
+.hero-badge {
+  position:absolute; top:-16px; right:16px;
+  background:var(--accent); color:var(--navy);
+  padding:.6rem 1rem; border-radius:8px;
+  font-size:.78rem; font-weight:700;
+  box-shadow:0 6px 20px rgba(201,151,58,.4);
+  white-space:nowrap;
+}
+
+/* Animations */
+.fade-up {
+  opacity:0; transform:translateY(28px);
+  animation:fadeUp .7s ease forwards;
+}
+.fade-up:nth-child(1) { animation-delay:.1s; }
+.fade-up:nth-child(2) { animation-delay:.25s; }
+.fade-up:nth-child(3) { animation-delay:.4s; }
+.fade-up:nth-child(4) { animation-delay:.55s; }
+.fade-up:nth-child(5) { animation-delay:.7s; }
+
+@keyframes fadeUp {
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ============================================================
+   ABOUT
+============================================================ */
+#about {
+  padding:7rem 5%;
+  background:var(--white);
+}
+
+.about-grid {
+  max-width:1120px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:5rem; align-items:center;
+}
+
+.about-image {
+  position:relative;
+}
+.about-img-wrap {
+  width:100%; aspect-ratio:1;
+  border-radius:12px; overflow:hidden;
+  background:var(--off);
+  border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+}
+
+/* SVG workspace illustration inside the box */
+.about-illustration {
+  width:80%; height:80%;
+}
+
+.about-accent-card {
+  position:absolute; bottom:-20px; left:-20px;
+  background:var(--navy); color:var(--white);
+  padding:1.2rem 1.6rem; border-radius:10px;
+  box-shadow:0 8px 28px rgba(14,27,46,0.2);
+}
+.about-accent-card .num {
+  font-family:'Cormorant Garamond', serif;
+  font-size:2.4rem; font-weight:700; color:var(--accent-lt);
+  line-height:1;
+}
+.about-accent-card .txt {
+  font-size:.75rem; color:rgba(255,255,255,.6);
+  margin-top:4px; letter-spacing:.5px;
+}
+
+.about-values {
+  margin-top:2rem;
+  display:flex; flex-direction:column; gap:1.2rem;
+}
+.value-row {
+  display:flex; gap:1rem; align-items:flex-start;
+}
+.v-icon {
+  width:44px; height:44px; border-radius:10px;
+  background:var(--accent-bg); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.15rem;
+  border:1px solid rgba(201,151,58,.15);
+}
+.v-title { font-weight:600; font-size:.9rem; color:var(--navy); margin-bottom:3px; }
+.v-text { font-size:.83rem; color:var(--muted); line-height:1.65; }
+
+/* ============================================================
+   SERVICES
+============================================================ */
+#services {
+  padding:7rem 5%;
+  background:var(--off);
+}
+
+.services-hd {
+  max-width:1120px; margin:0 auto 3rem;
+  display:flex; justify-content:space-between; align-items:flex-end;
+  flex-wrap:wrap; gap:1rem;
+}
+
+.services-grid {
+  max-width:1120px; margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+  gap:1.25rem;
+}
+
+.svc-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:2rem;
+  transition:transform .3s, box-shadow .3s, border-color .3s;
+  position:relative; overflow:hidden;
+}
+.svc-card::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0;
+  height:3px;
+  background:linear-gradient(90deg, var(--accent), var(--accent-lt));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .35s;
+}
+.svc-card:hover {
+  transform:translateY(-5px);
+  box-shadow:var(--card-shadow-h);
+  border-color:rgba(201,151,58,.2);
+}
+.svc-card:hover::after { transform:scaleX(1); }
+
+.svc-icon {
+  font-size:1.6rem;
+  width:52px; height:52px; border-radius:12px;
+  background:var(--accent-bg);
+  border:1px solid rgba(201,151,58,.15);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:1.3rem;
+}
+.svc-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.2rem; font-weight:700;
+  color:var(--navy); margin-bottom:.6rem;
+}
+.svc-desc {
+  font-size:.85rem; color:var(--muted);
+  line-height:1.75;
+}
+
+/* ============================================================
+   PORTFOLIO
+============================================================ */
+#portfolio {
+  padding:7rem 5%;
+  background:var(--white);
+}
+
+.portfolio-hd {
+  max-width:1120px; margin:0 auto 3rem;
+  display:flex; justify-content:space-between; align-items:flex-end;
+  flex-wrap:wrap; gap:1rem;
+}
+
+/* Filter tabs */
+.filter-tabs {
+  display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:2.5rem;
+  max-width:1120px; margin-left:auto; margin-right:auto;
+}
+.filter-btn {
+  background:none;
+  border:1.5px solid var(--border);
+  padding:.4rem 1.1rem; border-radius:100px;
+  font-size:.78rem; font-weight:500;
+  color:var(--muted); letter-spacing:.3px;
+  transition:all .25s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background:var(--navy); color:var(--white);
+  border-color:var(--navy);
+}
+
+.portfolio-grid {
+  max-width:1120px; margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(330px, 1fr));
+  gap:1.5rem;
+}
+
+.proj-card {
+  border-radius:var(--r);
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--white);
+  transition:transform .3s, box-shadow .3s;
+  cursor:pointer;
+}
+.proj-card:hover {
+  transform:translateY(-6px);
+  box-shadow:var(--card-shadow-h);
+}
+
+.proj-thumb {
+  position:relative; overflow:hidden;
+  aspect-ratio:16/10;
+  background:var(--off);
+}
+
+/* Illustrated project thumbnails using pure CSS */
+.proj-thumb .thumb-inner {
+  width:100%; height:100%;
+  display:flex; flex-direction:column;
+}
+.thumb-nav {
+  height:32px; background:var(--navy);
+  display:flex; align-items:center; gap:6px; padding:0 14px;
+  flex-shrink:0;
+}
+.thumb-dot { width:7px; height:7px; border-radius:50%; }
+.thumb-content {
+  flex:1; position:relative; overflow:hidden;
+  display:flex; flex-direction:column;
+}
+.thumb-hero {
+  height:55%;
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+}
+.thumb-cards {
+  display:flex; gap:6px; padding:8px 12px;
+}
+.thumb-chip {
+  flex:1; height:22px; border-radius:4px;
+  background:var(--border);
+}
+
+/* Each project gets a unique hero gradient */
+.th-edu .thumb-hero   { background:linear-gradient(135deg,#1e3a5f,#2d6a9f); }
+.th-resort .thumb-hero { background:linear-gradient(135deg,#1a4535,#2d8a6b); }
+.th-realestate .thumb-hero { background:linear-gradient(135deg,#4a2c0e,#c9973a); }
+.th-smallbiz .thumb-hero { background:linear-gradient(135deg,#2c1a4a,#6b3fa0); }
+.th-landing .thumb-hero { background:linear-gradient(135deg,#0e1b2e,#1a5580); }
+.thumb-hero-label {
+  color:rgba(255,255,255,.35); font-size:.58rem;
+  letter-spacing:2px; text-transform:uppercase;
+}
+
+.proj-overlay {
+  position:absolute; inset:0;
+  background:rgba(14,27,46,.75);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; transition:opacity .3s;
+}
+.proj-card:hover .proj-overlay { opacity:1; }
+.proj-overlay span {
+  color:var(--white); font-size:.78rem;
+  letter-spacing:2px; text-transform:uppercase;
+  font-weight:600; border:1.5px solid rgba(255,255,255,.4);
+  padding:.5rem 1.2rem; border-radius:4px;
+}
+
+.proj-info { padding:1.4rem; }
+.proj-tag {
+  font-size:.68rem; letter-spacing:1.8px; text-transform:uppercase;
+  color:var(--accent); font-weight:600; margin-bottom:.4rem;
+}
+.proj-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.15rem; font-weight:700; color:var(--navy);
+  margin-bottom:.45rem;
+}
+.proj-desc {
+  font-size:.82rem; color:var(--muted); line-height:1.7;
+}
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+#testimonials {
+  padding:7rem 5%;
+  background:var(--navy);
+}
+
+#testimonials .label { color:var(--accent-lt); }
+#testimonials h2.section-title { color:var(--white); }
+#testimonials .section-sub { color:rgba(255,255,255,.55); }
+
+.testi-hd {
+  max-width:1120px; margin:0 auto 3.5rem;
+}
+
+.testi-grid {
+  max-width:1120px; margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+  gap:1.25rem;
+}
+
+.testi-card {
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--r);
+  padding:1.8rem;
+  transition:background .3s, border-color .3s, transform .3s;
+  position:relative;
+}
+.testi-card:hover {
+  background:rgba(255,255,255,.07);
+  border-color:rgba(201,151,58,.3);
+  transform:translateY(-4px);
+}
+
+.quote-mark {
+  font-family:'Cormorant Garamond', serif;
+  font-size:4rem; line-height:.8;
+  color:rgba(201,151,58,.2);
+  margin-bottom:.5rem; display:block;
+}
+.testi-text {
+  font-size:.88rem; color:rgba(255,255,255,.75);
+  line-height:1.8; margin-bottom:1.5rem;
+  font-weight:300;
+}
+.stars { color:var(--accent-lt); font-size:.85rem; letter-spacing:2px; margin-bottom:.8rem; }
+.testi-author { display:flex; align-items:center; gap:12px; }
+.testi-avatar {
+  width:44px; height:44px; border-radius:50%; flex-shrink:0;
+  background:linear-gradient(135deg, var(--accent), var(--navy-soft));
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:.85rem; color:var(--white);
+}
+.testi-name { font-weight:600; font-size:.88rem; color:var(--white); }
+.testi-role { font-size:.75rem; color:rgba(255,255,255,.4); margin-top:2px; }
+
+/* ============================================================
+   CONTACT
+============================================================ */
+#contact {
+  padding:7rem 5%;
+  background:var(--off);
+}
+
+.contact-wrap {
+  max-width:1120px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1.3fr;
+  gap:5rem; align-items:start;
+}
+
+.contact-info { padding-top:.5rem; }
+.contact-info p {
+  color:var(--muted); font-size:.95rem;
+  line-height:1.85; margin-bottom:2.2rem;
+  font-weight:300;
+}
+
+.contact-detail {
+  display:flex; align-items:center; gap:1rem;
+  margin-bottom:1.1rem;
+}
+.cd-icon {
+  width:42px; height:42px; border-radius:10px;
+  background:var(--accent-bg);
+  border:1px solid rgba(201,151,58,.15);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; flex-shrink:0;
+}
+.cd-lbl { font-size:.72rem; color:var(--muted); letter-spacing:.4px; margin-bottom:2px; }
+.cd-val { font-size:.9rem; font-weight:500; color:var(--navy); }
+
+.contact-form {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:2.5rem;
+  box-shadow:var(--card-shadow);
+}
+.contact-form h3 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.5rem; font-weight:700;
+  color:var(--navy); margin-bottom:.3rem;
+}
+.contact-form > p {
+  font-size:.83rem; color:var(--muted); margin-bottom:1.8rem;
+}
+
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.fg { margin-bottom:1.1rem; }
+.fg label {
+  display:block; font-size:.75rem; font-weight:600;
+  color:var(--navy); margin-bottom:.45rem;
+  letter-spacing:.3px;
+}
+.fg input, .fg textarea, .fg select {
+  width:100%;
+  border:1.5px solid var(--border);
+  border-radius:8px;
+  padding:.75rem 1rem;
+  font-family:'Outfit', sans-serif;
+  font-size:.88rem; color:var(--body);
+  background:var(--white);
+  transition:border-color .25s, box-shadow .25s;
+  outline:none;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(201,151,58,.1);
+}
+.fg textarea { height:120px; resize:vertical; }
+
+.form-btn {
+  width:100%; padding:1rem;
+  background:var(--navy); color:var(--white);
+  border:none; border-radius:8px;
+  font-family:'Outfit', sans-serif;
+  font-size:.9rem; font-weight:700;
+  letter-spacing:.5px;
+  transition:background .25s, transform .2s, box-shadow .25s;
+}
+.form-btn:hover {
+  background:var(--navy-mid);
+  transform:translateY(-2px);
+  box-shadow:0 6px 24px rgba(14,27,46,0.2);
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+  background:var(--navy);
+  padding:3.5rem 5% 2rem;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+
+.footer-inner {
+  max-width:1120px; margin:0 auto;
+  display:flex; justify-content:space-between; align-items:flex-start;
+  flex-wrap:wrap; gap:2.5rem;
+  padding-bottom:2.5rem;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.footer-brand .logo-f {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.3rem; font-weight:700; color:var(--white);
+}
+.footer-brand .logo-f em { color:var(--accent); font-style:normal; }
+.footer-brand p {
+  font-size:.82rem; color:rgba(255,255,255,.4);
+  margin-top:.5rem; max-width:220px; line-height:1.7;
+}
+
+.footer-nav h4 {
+  font-size:.72rem; letter-spacing:2px; text-transform:uppercase;
+  color:rgba(255,255,255,.35); font-weight:600; margin-bottom:1rem;
+}
+.footer-nav ul { list-style:none; display:flex; flex-direction:column; gap:.6rem; }
+.footer-nav a {
+  font-size:.85rem; color:rgba(255,255,255,.55);
+  transition:color .25s;
+}
+.footer-nav a:hover { color:var(--accent-lt); }
+
+.footer-contact h4 {
+  font-size:.72rem; letter-spacing:2px; text-transform:uppercase;
+  color:rgba(255,255,255,.35); font-weight:600; margin-bottom:1rem;
+}
+.footer-contact a {
+  font-size:.88rem; color:var(--accent-lt);
+  transition:color .25s;
+}
+.footer-contact a:hover { color:var(--white); }
+
+.footer-bottom {
+  max-width:1120px; margin:1.5rem auto 0;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:1rem;
+  font-size:.75rem; color:rgba(255,255,255,.3);
+}
+.footer-bottom a { color:rgba(255,255,255,.4); transition:color .25s; }
+.footer-bottom a:hover { color:var(--accent-lt); }
+
+/* ============================================================
+   SCROLL REVEAL
+============================================================ */
+.reveal {
+  opacity:0; transform:translateY(26px);
+  transition:opacity .65s ease, transform .65s ease;
+}
+.reveal.in { opacity:1; transform:translateY(0); }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:900px) {
+  .hero-grid { grid-template-columns:1fr; }
+  .hero-visual { display:none; }
+  .hero-content { max-width:100%; }
+  .about-grid { grid-template-columns:1fr; gap:3rem; }
+  .contact-wrap { grid-template-columns:1fr; gap:3rem; }
+}
+
+@media(max-width:768px) {
+  .nav-links {
+    display:none; position:fixed; top:68px; left:0; right:0;
+    flex-direction:column; gap:1.5rem;
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(20px);
+    padding:2rem 5%; border-bottom:1px solid var(--border);
+  }
+  .nav-links.open { display:flex; }
+  .hamburger { display:flex; }
+  .nav-links a { font-size:1rem; }
+  .services-hd, .portfolio-hd {
+    flex-direction:column; align-items:flex-start;
+  }
+  .form-row { grid-template-columns:1fr; }
+  .footer-inner { flex-direction:column; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+  .hero-meta { gap:1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Build <em>with Eugene</em></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Start a Project</a></li>
+    </ul>
+    <button class="hamburger" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-grid container" style="padding-left:0;padding-right:0;">
+    <div class="hero-content">
+      <div class="hero-eyebrow fade-up">Web Design &amp; Development Studio</div>
+      <h1 class="hero-title fade-up">Clean websites that <em>work</em> for your business.</h1>
+      <p class="hero-desc fade-up">Build with Eugene helps small businesses, startups, and individuals create a strong online presence — with websites that are fast, easy to use, and built to grow with you.</p>
+      <div class="hero-actions fade-up">
+        <a href="#portfolio" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Start a Project</a>
+      </div>
+      <div class="hero-meta fade-up">
+        <div class="hero-meta-item">
+          <div class="num">20<span>+</span></div>
+          <div class="lbl">Projects completed</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="num">4<span>yr</span></div>
+          <div class="lbl">Web design experience</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="num">100<span>%</span></div>
+          <div class="lbl">Client satisfaction</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Browser mockup stack -->
+    <div class="hero-visual">
+      <div class="mockup-stack">
+        <div class="mockup-card mc-main">
+          <div class="mc-screen">
+            <div class="mc-bar">
+              <div class="mc-dot" style="background:#ff5f57"></div>
+              <div class="mc-dot" style="background:#febc2e"></div>
+              <div class="mc-dot" style="background:#28c840"></div>
+            </div>
+            <div class="mc-body">
+              <div class="mc-hero-block">
+                <span class="mc-hero-label">buildwitheugene.com</span>
+              </div>
+              <div class="mc-row" style="margin-top:10px">
+                <div class="mc-chip acc"></div>
+                <div class="mc-chip"></div>
+                <div class="mc-chip"></div>
+              </div>
+              <div class="mc-row" style="margin-top:8px">
+                <div class="mc-chip" style="flex:2"></div>
+                <div class="mc-chip"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-card mc-float">
+          <div class="hero-badge"> Live &amp; Launching</div>
+          <div class="mc-screen">
+            <div class="mc-bar">
+              <div class="mc-dot" style="background:#ff5f57"></div>
+              <div class="mc-dot" style="background:#febc2e"></div>
+            </div>
+            <div class="mc-body" style="padding:10px">
+              <div class="mc-hero-block" style="height:50%;border-radius:4px"></div>
+              <div class="mc-row" style="margin-top:8px">
+                <div class="mc-chip acc"></div>
+                <div class="mc-chip"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-grid container">
+    <div class="about-image reveal">
+      <div class="about-img-wrap">
+        <!-- SVG Workspace Illustration -->
+        <svg class="about-illustration" viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Desk surface -->
+          <rect x="20" y="200" width="280" height="14" rx="4" fill="#e4e0d8"/>
+          <!-- Monitor stand -->
+          <rect x="148" y="162" width="24" height="38" rx="3" fill="#d0cbc0"/>
+          <rect x="130" y="196" width="60" height="8" rx="3" fill="#c5c0b5"/>
+          <!-- Monitor -->
+          <rect x="60" y="70" width="200" height="94" rx="8" fill="#0e1b2e"/>
+          <rect x="64" y="74" width="192" height="86" rx="5" fill="#1a2d47"/>
+          <!-- Screen content -->
+          <rect x="72" y="82" width="80" height="10" rx="3" fill="rgba(201,151,58,0.5)"/>
+          <rect x="72" y="98" width="120" height="5" rx="2.5" fill="rgba(255,255,255,0.15)"/>
+          <rect x="72" y="108" width="100" height="5" rx="2.5" fill="rgba(255,255,255,0.1)"/>
+          <rect x="72" y="120" width="60" height="22" rx="4" fill="rgba(201,151,58,0.3)"/>
+          <rect x="170" y="82" width="78" height="52" rx="5" fill="rgba(255,255,255,0.05)"/>
+          <rect x="174" y="86" width="70" height="30" rx="3" fill="rgba(201,151,58,0.12)"/>
+          <!-- Coffee cup -->
+          <rect x="256" y="174" width="28" height="26" rx="4" fill="#fff"/>
+          <rect x="259" y="177" width="22" height="20" rx="3" fill="#f0c97a"/>
+          <path d="M284 180 Q292 180 292 187 Q292 194 284 194" stroke="#e4e0d8" stroke-width="2" fill="none"/>
+          <!-- Notebook -->
+          <rect x="34" y="170" width="50" height="36" rx="4" fill="#f7f7f5" stroke="#e4e0d8" stroke-width="1"/>
+          <rect x="38" y="176" width="34" height="3" rx="1.5" fill="#d0cbc0"/>
+          <rect x="38" y="182" width="28" height="3" rx="1.5" fill="#d0cbc0"/>
+          <rect x="38" y="188" width="32" height="3" rx="1.5" fill="#d0cbc0"/>
+          <!-- Plant -->
+          <rect x="270" y="152" width="22" height="28" rx="4" fill="#c9973a" opacity=".3"/>
+          <ellipse cx="281" cy="150" rx="14" ry="18" fill="#2d8a6b" opacity=".6"/>
+          <ellipse cx="274" cy="142" rx="9" ry="12" fill="#1a4535" opacity=".7"/>
+          <ellipse cx="288" cy="144" rx="8" ry="11" fill="#2d8a6b" opacity=".5"/>
+          <!-- Keyboard -->
+          <rect x="92" y="202" width="136" height="14" rx="4" fill="#e8e4dc"/>
+          <rect x="96" y="205" width="8" height="5" rx="1.5" fill="#c5c0b5"/>
+          <rect x="108" y="205" width="8" height="5" rx="1.5" fill="#c5c0b5"/>
+          <rect x="120" y="205" width="8" height="5" rx="1.5" fill="#c5c0b5"/>
+          <rect x="132" y="205" width="8" height="5" rx="1.5" fill="#c5c0b5"/>
+          <rect x="144" y="205" width="8" height="5" rx="1.5" fill="#c5c0b5"/>
+          <rect x="156" y="205" width="8" height="5" rx="1.5" fill="#c5c0b5"/>
+          <rect x="168" y="205" width="8" height="5" rx="1.5" fill="#c5c0b5"/>
+          <rect x="180" y="205" width="8" height="5" rx="1.5" fill="#c5c0b5"/>
+          <rect x="106" y="212" width="48" height="5" rx="1.5" fill="#c5c0b5"/>
+          <rect x="158" y="212" width="48" height="5" rx="1.5" fill="#c5c0b5"/>
+        </svg>
+        <div class="about-accent-card">
+          <div class="num">4+</div>
+          <div class="txt">Years of experience</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <span class="label">About the Studio</span>
+      <h2 class="section-title">A one-person studio focused on results.</h2>
+      <p class="section-sub">Build with Eugene works with small businesses, startups, and individuals who need a website that actually does its job. No bloat. No fluff. Just clean design, solid code, and a smooth experience for your visitors.</p>
+
+      <div class="about-values">
+        <div class="value-row">
+          
+          <div>
+            <div class="v-title">Practical Design</div>
+            <div class="v-text">Every design decision is made with your users in mind — clear navigation, readable content, and layouts that guide visitors to take action.</div>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="v-icon"></div>
+          <div>
+            <div class="v-title">Simplicity &amp; Speed</div>
+            <div class="v-text">Sites are built to load fast and work on any device. No heavy bloat, just clean and efficient code that performs.</div>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="v-icon"></div>
+          <div>
+            <div class="v-title">Reliable Communication</div>
+            <div class="v-text">You'll always know where your project stands. Clear timelines, honest updates, and a straightforward process from start to finish.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="services-hd reveal">
+    <div>
+      <span class="label">What I Offer</span>
+      <h2 class="section-title">Services</h2>
+    </div>
+    <a href="#contact" class="btn-outline" style="align-self:flex-end">Discuss Your Project →</a>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      
+      <div class="svc-title">Website Design</div>
+      <p class="svc-desc">Custom layouts designed for your brand and audience. Clean, modern, and easy to navigate — from wireframe to final design.</p>
+    </div>
+    <div class="svc-card reveal">
+      
+      <div class="svc-title">Website Development</div>
+      <p class="svc-desc">Responsive websites built with clean, efficient code. Fast-loading on all devices, tested across major browsers before delivery.</p>
+    </div>
+    <div class="svc-card reveal">
+      
+      <div class="svc-title">E-Commerce Websites</div>
+      <p class="svc-desc">Online stores with secure checkout, product pages, and inventory management. Built to make it easy for customers to buy.</p>
+    </div>
+    <div class="svc-card reveal">
+      
+      <div class="svc-title">Website Maintenance</div>
+      <p class="svc-desc">Regular updates, bug fixes, security checks, and backups so your website stays secure, fast, and current — without the headache.</p>
+    </div>
+    <div class="svc-card reveal">
+      
+      <div class="svc-title">Basic SEO Optimization</div>
+      <p class="svc-desc">On-page SEO setup including meta tags, page speed improvements, image optimization, and clean URL structure to help your site get found.</p>
+    </div>
+    <div class="svc-card reveal" style="background:var(--navy);border-color:var(--navy);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;">
+      <div style="font-size:1.6rem;margin-bottom:1rem"></div>
+      <div class="svc-title" style="color:var(--white)">Not sure what you need?</div>
+      <p class="svc-desc" style="color:rgba(255,255,255,.55);margin-bottom:1.4rem">Let's have a quick chat. I'll give you an honest recommendation with no pressure.</p>
+      <a href="#contact" class="btn-primary" style="background:var(--accent);border-color:var(--accent);color:var(--navy);font-size:.82rem;padding:.65rem 1.4rem">Get in Touch →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== PORTFOLIO ===== -->
+<section id="portfolio">
+  <div class="portfolio-hd reveal">
+    <div>
+      <span class="label">Recent Work</span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    <a href="#contact" class="btn-outline" style="align-self:flex-end">Start Your Project →</a>
+  </div>
+
+  <div class="filter-tabs reveal" id="filterTabs">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="Education">Education</button>
+    <button class="filter-btn" data-filter="Hospitality">Hospitality</button>
+    <button class="filter-btn" data-filter="Real Estate">Real Estate</button>
+    <button class="filter-btn" data-filter="Small Business">Small Business</button>
+    
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+
+    <div class="proj-card reveal" data-cat="Education">
+      <div class="proj-thumb">
+        <div class="thumb-inner th-edu">
+          <div class="thumb-nav">
+            <div class="thumb-dot" style="background:#ff5f57"></div>
+            <div class="thumb-dot" style="background:#febc2e"></div>
+            <div class="thumb-dot" style="background:#28c840"></div>
+          </div>
+          <div class="thumb-content">
+            <div class="thumb-hero">
+              <span class="thumb-hero-label">tom and jerry Academy</span>
+            </div>
+            <div class="thumb-cards">
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-overlay"><span>View Project</span></div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-tag">Education</div>
+        <div class="proj-title">Tom and Jery Academy</div>
+        <p class="proj-desc">A clean school website with event calendars, staff pages, and a parent portal, making information easy to find for families.</p>
+      </div>
+    </div>
+
+    <div class="proj-card reveal" data-cat="Hospitality">
+      <div class="proj-thumb">
+        <div class="thumb-inner th-resort">
+          <div class="thumb-nav">
+            <div class="thumb-dot" style="background:#ff5f57"></div>
+            <div class="thumb-dot" style="background:#febc2e"></div>
+            <div class="thumb-dot" style="background:#28c840"></div>
+          </div>
+          <div class="thumb-content">
+            <div class="thumb-hero">
+              <span class="thumb-hero-label">Ankara Resort</span>
+            </div>
+            <div class="thumb-cards">
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-overlay"><span>View Project</span></div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-tag">Hospitality</div>
+        <div class="proj-title">Ankara Resort</div>
+        <p class="proj-desc">A beautiful resort website with gallery, room booking integration, and amenity highlights — designed to convert visitors into bookings.</p>
+      </div>
+    </div>
+
+    <div class="proj-card reveal" data-cat="Real Estate">
+      <div class="proj-thumb">
+        <div class="thumb-inner th-realestate">
+          <div class="thumb-nav">
+            <div class="thumb-dot" style="background:#ff5f57"></div>
+            <div class="thumb-dot" style="background:#febc2e"></div>
+            <div class="thumb-dot" style="background:#28c840"></div>
+          </div>
+          <div class="thumb-content">
+            <div class="thumb-hero">
+              <span class="thumb-hero-label">Keystone Properties</span>
+            </div>
+            <div class="thumb-cards">
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-overlay"><span>View Project</span></div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-tag">Real Estate</div>
+        <div class="proj-title">Jethany Bnb </div>
+        <p class="proj-desc">A property listing site with filterable search, contact forms for agents, and neighbourhood guides for prospective buyers.</p>
+      </div>
+    </div>
+
+    <div class="proj-card reveal" data-cat="Small Business">
+      <div class="proj-thumb">
+        <div class="thumb-inner th-smallbiz">
+          <div class="thumb-nav">
+            <div class="thumb-dot" style="background:#ff5f57"></div>
+            <div class="thumb-dot" style="background:#febc2e"></div>
+            <div class="thumb-dot" style="background:#28c840"></div>
+          </div>
+          <div class="thumb-content">
+            <div class="thumb-hero">
+              <span class="thumb-hero-label">Bloom Florist Studio </span>
+            </div>
+            <div class="thumb-cards">
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-overlay"><span>View Project</span></div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-tag">Small Business</div>
+        <div class="proj-title">Bloom Florist Studio</div>
+        <p class="proj-desc">A charming floral studio site with a product showcase, custom order form, and Google Maps integration for local foot traffic.</p>
+      </div>
+    </div>
+
+    <div class="proj-card reveal" data-cat="Landing Page">
+      <div class="proj-thumb">
+        <div class="thumb-inner th-landing">
+          <div class="thumb-nav">
+            <div class="thumb-dot" style="background:#ff5f57"></div>
+            <div class="thumb-dot" style="background:#febc2e"></div>
+            <div class="thumb-dot" style="background:#28c840"></div>
+          </div>
+          <div class="thumb-content">
+            <div class="thumb-hero">
+              <span class="thumb-hero-label">SwiftPay App</span>
+            </div>
+            <div class="thumb-cards">
+              <div class="thumb-chip" style="background:rgba(79,195,247,0.2)"></div>
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-overlay"><span>View Project</span></div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-tag">Landing Page</div>
+        <div class="proj-title">SwiftPay App Launch</div>
+        <p class="proj-desc">A conversion-optimised app landing page with animated feature sections, pricing plans, and waitlist signup — built for launch day.</p>
+      </div>
+    </div>
+
+    <div class="proj-card reveal" data-cat="Small Business">
+      <div class="proj-thumb">
+        <div class="thumb-inner" style="background:var(--off)">
+          <div class="thumb-nav" style="background:#2c1a0e">
+            <div class="thumb-dot" style="background:#ff5f57"></div>
+            <div class="thumb-dot" style="background:#febc2e"></div>
+            <div class="thumb-dot" style="background:#28c840"></div>
+          </div>
+          <div class="thumb-content">
+            <div class="thumb-hero" style="background:linear-gradient(135deg,#2c1a0e,#7a4520)">
+              <span class="thumb-hero-label">Serene airbnb</span>
+            </div>
+            <div class="thumb-cards">
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+              <div class="thumb-chip"></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-overlay"><span>View Project</span></div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-tag">Small Business</div>
+        <div class="proj-title">Serene airbnb.</div>
+        <p class="proj-desc">A warm, story-driven café website with menu display, a loyalty programme section, and a click-to-order mobile experience.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="testi-hd reveal">
+    <span class="label">Client Reviews</span>
+    <h2 class="section-title">What clients say</h2>
+    <p class="section-sub">Honest words from people I've worked with.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Eugene redesigned our school website from scratch. The process was smooth and he kept us informed every step of the way. Parents and staff have given really positive feedback — it's much easier to navigate now.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">DM</div>
+        <div>
+          <div class="testi-name">David Mensah</div>
+          <div class="testi-role">Principal, Tom and Jery Academy</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">I needed a professional website for my property business but had no idea where to start. Eugene made it simple — he listened to what I actually needed and delivered a site I'm genuinely proud to share with clients.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">NB</div>
+        <div>
+          <div class="testi-name">Natalie Boateng</div>
+          <div class="testi-role">Director</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">The landing page Eugene built for our app launch exceeded expectations. It loaded fast, looked sharp on mobile, and our sign-up rate was much better than we anticipated. I'll definitely be coming back for our next project.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">TA</div>
+        <div>
+          <div class="testi-name">Tunde Adeola</div>
+          <div class="testi-role">Co-founder</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Responsive, professional, and genuinely easy to work with. Our café website went live on time and has brought in new customers who found us through Google. Worth every penny — highly recommend.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PS</div>
+        <div>
+          <div class="testi-name">Priya Sandhu</div>
+          <div class="testi-role">Owner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <span class="label">Get in Touch</span>
+      <h2 class="section-title">Let's work together.</h2>
+      <p>If you're looking to build a new website, refresh an existing one, or just want to talk through your options — I'd love to hear from you. No hard sell, just a straightforward conversation.</p>
+
+      <div class="contact-detail">
+        
+        <div>
+          <div class="cd-lbl">Email</div>
+          <div class="cd-val">
+            <a href="mailto:barakaeugene17@gmail.com" style="color:var(--accent)">barakaeugene17@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-detail">
+       
+        <div>
+          <div class="cd-lbl">Response Time</div>
+          <div class="cd-val">Usually within 24 hours</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        
+        <div>
+          <div class="cd-lbl">Working With</div>
+          <div class="cd-val">Clients worldwide, remote-friendly</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Send a Message</h3>
+      <p>Fill in the form and I'll get back to you shortly.</p>
+
+      <div class="form-row">
+        <div class="fg">
+          <label>First Name</label>
+          <input type="text" placeholder="John">
+        </div>
+        <div class="fg">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com">
+      </div>
+      <div class="fg">
+        <label>What do you need help with?</label>
+        <select>
+          <option value="" disabled selected>Select a service…</option>
+          <option>Website Design</option>
+          <option>Website Development</option>
+          <option>E-Commerce Website</option>
+          <option>Website Maintenance</option>
+          <option>SEO Optimization</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Message</label>
+        <textarea placeholder="Tell me a bit about your project — what you need, your timeline, any questions you have…"></textarea>
+      </div>
+      <button class="form-btn" onclick="handleSend(this)">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-f">Build <em>with Eugene</em></div>
+      <p>Web design &amp; development for businesses that want to grow online.</p>
+    </div>
+    <div class="footer-nav">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <a href="mailto:barakaeugene17@gmail.com">barakaeugene17@gmail.com</a>
+      <a href="callto:+254718588330">+254718588330</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Build with Eugene. All rights reserved.</span>
+    <span>Designed &amp; built with care.</span>
+  </div>
+</footer>
+
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Hamburger
+const ham = document.getElementById('ham');
+const navLinks = document.getElementById('navLinks');
+ham.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('in');
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 4) * 80}ms`;
+  ro.observe(el);
+});
+
+// Portfolio filter
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projCards = document.querySelectorAll('.proj-card');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    projCards.forEach(card => {
+      const match = f === 'all' || card.dataset.cat === f;
+      card.style.display = match ? 'block' : 'none';
+    });
+  });
+});
+
+// Form send
+function handleSend(btn) {
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = '#16a34a';
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
